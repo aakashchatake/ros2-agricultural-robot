@@ -17,24 +17,57 @@ A complete ROS2 Humble robot simulation for agricultural applications, featuring
   - IMU sensor (100Hz)
 - **Actuator**: Revolute harvesting arm with end effector
 
-## 🚀 Quick Start (Docker - Recommended)
+## 🚀 Quick Start - Two Options!
 
-### Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed
-- Web browser (Chrome/Firefox recommended)
+### Option 1: Harvesting Demo (Easiest - No ROS2 Required!)
 
-### One-Command Launch
+**Watch the robot autonomously harvest vegetables!**
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/ros2-agricultural-robot.git
+git clone https://github.com/aakashchatake/ros2-agricultural-robot.git
 cd ros2-agricultural-robot
 
-# Run the simulation (works on macOS, Linux, Windows with Docker)
-./run.sh
+# Run the demo (just needs Python + pygame)
+./run_demo.sh
 ```
 
-Then open **http://localhost:6080** in your browser to see the robot!
+This shows a 2D visualization of the robot:
+- 🌾 Navigating through 4 crop rows
+- 🍅 Harvesting ripe tomatoes and aubergines
+- 📊 Live statistics tracking
+- 🔄 Auto-restart for continuous demo
+
+**Controls:** SPACE/R to restart, ESC to exit
+
+### Option 2: Full ROS2 Visualization (Advanced)
+
+**See the 3D robot model in RViz**
+
+Requires Docker VNC container running:
+
+```bash
+# Start VNC container
+docker run -d --name ros2_vnc --platform linux/amd64 -p 6080:80 \
+  tiryoh/ros2-desktop-vnc:humble
+
+# Access via browser: http://localhost:6080
+# Inside VNC terminal:
+cd /home/ubuntu
+git clone https://github.com/aakashchatake/ros2-agricultural-robot.git
+cd ros2-agricultural-robot
+
+# Copy files and build
+cp -r src /root/ros2_ws/
+cd /root/ros2_ws
+colcon build --symlink-install
+source install/setup.bash
+
+# Launch RViz visualization
+ros2 launch agricultural_robot_bringup display_robot.launch.py
+```
+
+Or use the quick script: `./run_visualization.sh`
 
 ### Manual Docker Commands
 
@@ -122,6 +155,23 @@ After starting the container and opening http://localhost:6080:
 ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.5}, angular: {z: 0.3}}" -r 10
 ```
 
+### Harvesting Demo Without Gazebo (Pygame)
+
+Need a quick demo for stakeholders without spinning up Gazebo? Use the lightweight 2D visualization:
+
+```bash
+# Run directly on host (requires Python 3 + pygame) or inside the VNC terminal
+python3 harvesting_visualization.py                # single run
+python3 harvesting_visualization.py --auto-loop    # restart automatically after each harvest
+```
+
+Controls:
+
+- `SPACE` or `R` – restart the demo instantly so you can showcase repeated harvest cycles
+- `ESC` – quit the viewer
+
+At the end of each run the robot docks at the warehouse bins and a banner reminds you to relaunch, so repeated demos stay smooth.
+
 ## 🔧 Native Installation (Ubuntu 22.04)
 
 If you're on Ubuntu 22.04 with ROS2 Humble installed:
@@ -161,21 +211,25 @@ ros2 launch agricultural_robot_description display_robot.launch.py
 ## 🛠️ Troubleshooting
 
 ### Container won't start
+
 ```bash
 docker stop ros2_agri && docker rm ros2_agri
 ./run.sh
 ```
 
 ### VNC shows blank screen
+
 - Wait 30 seconds for the desktop to load
 - Try refreshing the browser
 
 ### Robot not visible in RViz
+
 1. Check Fixed Frame is set to `base_link`
 2. Add RobotModel display
 3. Set Description Topic to `/robot_description`
 
 ### Gazebo crashes
+
 - Gazebo is resource-intensive with Docker emulation
 - Try RViz first (lighter weight)
 - Increase Docker memory allocation

@@ -23,19 +23,34 @@
       <real_time_update_rate>250</real_time_update_rate>
     </physics>
 
-    <!-- Scene -->
+    <!-- Scene - Bright sunny day -->
     <scene>
-      <ambient>0.4 0.4 0.4</ambient>
-      <background>0.7 0.7 1.0</background>
+      <ambient>0.6 0.6 0.5 1</ambient>
+      <background>0.4 0.6 1.0 1</background>
       <shadows>true</shadows>
+      <sky>
+        <clouds>
+          <speed>12</speed>
+        </clouds>
+      </sky>
     </scene>
 
     <!-- Sun -->
-    <include>
-      <uri>model://sun</uri>
-    </include>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.8 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.5 -1</direction>
+    </light>
 
-    <!-- Ground plane -->
+    <!-- Ground - Farm soil -->
     <model name="ground_plane">
       <static>true</static>
       <link name="link">
@@ -43,14 +58,10 @@
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>100 100</size>
+              <size>60 40</size>
             </plane>
           </geometry>
           <surface>
-            <contact>
-              <collide_bitmask>65535</collide_bitmask>
-              <ode/>
-            </contact>
             <friction>
               <ode>
                 <mu>100</mu>
@@ -60,205 +71,625 @@
           </surface>
         </collision>
         <visual name="visual">
-          <cast_shadows>false</cast_shadows>
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>100 100</size>
+              <size>60 40</size>
             </plane>
           </geometry>
           <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Grass</name>
-            </script>
+            <ambient>0.4 0.3 0.2 1</ambient>
+            <diffuse>0.5 0.4 0.25 1</diffuse>
           </material>
         </visual>
       </link>
     </model>
 
-    <!-- Farm field rows with crops -->
-    <model name="crop_field">
+    <!-- ============ ROW 1: TOMATO PLANTS (y = -8) ============ -->
+    <!-- Tomato plant 1 with stake -->
+    <model name="tomato_plant_1">
       <static>true</static>
-      <pose>0 0 0 0 0 0</pose>
-      
-      <!-- Crop row 1 -->
-      <link name="crop_row_1">
-        <visual name="crop_visual_1">
-          <pose>-10 -5 0.2 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>20 0.5 0.4</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Green</name>
-            </script>
-          </material>
+      <pose>-12 -8 0 0 0 0</pose>
+      <link name="stake">
+        <visual name="stake_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.5 0.3 0.15 1</diffuse></material>
         </visual>
-        <collision name="crop_collision_1">
-          <pose>-10 -5 0.2 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>20 0.5 0.4</size>
-            </box>
-          </geometry>
-        </collision>
       </link>
-
-      <!-- Crop row 2 -->
-      <link name="crop_row_2">
-        <visual name="crop_visual_2">
-          <pose>-10 -2 0.2 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>20 0.5 0.4</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Green</name>
-            </script>
-          </material>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><sphere><radius>0.25</radius></sphere></geometry>
+          <material><ambient>0.1 0.5 0.1 1</ambient><diffuse>0.2 0.6 0.2 1</diffuse></material>
         </visual>
-        <collision name="crop_collision_2">
-          <pose>-10 -2 0.2 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>20 0.5 0.4</size>
-            </box>
-          </geometry>
-        </collision>
-      </link>
-
-      <!-- Crop row 3 -->
-      <link name="crop_row_3">
-        <visual name="crop_visual_3">
-          <pose>-10 1 0.2 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>20 0.5 0.4</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Green</name>
-            </script>
-          </material>
-        </visual>
-        <collision name="crop_collision_3">
-          <pose>-10 1 0.2 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>20 0.5 0.4</size>
-            </box>
-          </geometry>
-        </collision>
-      </link>
-
-      <!-- Crop row 4 -->
-      <link name="crop_row_4">
-        <visual name="crop_visual_4">
-          <pose>-10 4 0.2 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>20 0.5 0.4</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Green</name>
-            </script>
-          </material>
-        </visual>
-        <collision name="crop_collision_4">
-          <pose>-10 4 0.2 0 0 0</pose>
-          <geometry>
-            <box>
-              <size>20 0.5 0.4</size>
-            </box>
-          </geometry>
-        </collision>
       </link>
     </model>
 
-    <!-- Some obstacles -->
-    <model name="rock_1">
-      <static>true</static>
-      <pose>-5 0 0.1 0 0 0</pose>
-      <link name="link">
+    <!-- Ripe tomato 1 (RED - ready to harvest) -->
+    <model name="tomato_ripe_1">
+      <static>false</static>
+      <pose>-12.15 -8.1 0.45 0 0 0</pose>
+      <link name="fruit">
         <visual name="visual">
-          <geometry>
-            <sphere>
-              <radius>0.2</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-            </script>
-          </material>
+          <geometry><sphere><radius>0.06</radius></sphere></geometry>
+          <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>1.0 0.2 0.1 1</diffuse></material>
         </visual>
         <collision name="collision">
-          <geometry>
-            <sphere>
-              <radius>0.2</radius>
-            </sphere>
-          </geometry>
+          <geometry><sphere><radius>0.06</radius></sphere></geometry>
+        </collision>
+        <inertial><mass>0.15</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Tomato plant 2 -->
+    <model name="tomato_plant_2">
+      <static>true</static>
+      <pose>-9 -8 0 0 0 0</pose>
+      <link name="stake">
+        <visual name="stake_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.5 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><sphere><radius>0.25</radius></sphere></geometry>
+          <material><ambient>0.1 0.5 0.1 1</ambient><diffuse>0.2 0.6 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe tomato 2 -->
+    <model name="tomato_ripe_2">
+      <static>false</static>
+      <pose>-9.1 -8.15 0.4 0 0 0</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><sphere><radius>0.055</radius></sphere></geometry>
+          <material><ambient>0.9 0.15 0.1 1</ambient><diffuse>1.0 0.25 0.15 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><sphere><radius>0.055</radius></sphere></geometry>
+        </collision>
+        <inertial><mass>0.12</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Tomato plant 3 -->
+    <model name="tomato_plant_3">
+      <static>true</static>
+      <pose>-6 -8 0 0 0 0</pose>
+      <link name="stake">
+        <visual name="stake_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.5 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><sphere><radius>0.28</radius></sphere></geometry>
+          <material><ambient>0.1 0.5 0.1 1</ambient><diffuse>0.2 0.6 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Unripe tomato (GREEN) -->
+    <model name="tomato_unripe_1">
+      <static>false</static>
+      <pose>-6.12 -8.08 0.42 0 0 0</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><sphere><radius>0.05</radius></sphere></geometry>
+          <material><ambient>0.2 0.6 0.2 1</ambient><diffuse>0.3 0.7 0.3 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        </collision>
+        <inertial><mass>0.1</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Tomato plant 4 -->
+    <model name="tomato_plant_4">
+      <static>true</static>
+      <pose>-3 -8 0 0 0 0</pose>
+      <link name="stake">
+        <visual name="stake_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.5 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><sphere><radius>0.22</radius></sphere></geometry>
+          <material><ambient>0.1 0.5 0.1 1</ambient><diffuse>0.2 0.6 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe tomato 3 -->
+    <model name="tomato_ripe_3">
+      <static>false</static>
+      <pose>-3.1 -8.12 0.38 0 0 0</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><sphere><radius>0.065</radius></sphere></geometry>
+          <material><ambient>0.85 0.1 0.08 1</ambient><diffuse>1.0 0.2 0.1 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><sphere><radius>0.065</radius></sphere></geometry>
+        </collision>
+        <inertial><mass>0.18</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Tomato plant 5 -->
+    <model name="tomato_plant_5">
+      <static>true</static>
+      <pose>0 -8 0 0 0 0</pose>
+      <link name="stake">
+        <visual name="stake_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.5 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><sphere><radius>0.26</radius></sphere></geometry>
+          <material><ambient>0.1 0.5 0.1 1</ambient><diffuse>0.2 0.6 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe tomato 4 -->
+    <model name="tomato_ripe_4">
+      <static>false</static>
+      <pose>0.1 -8.1 0.43 0 0 0</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><sphere><radius>0.058</radius></sphere></geometry>
+          <material><ambient>0.9 0.12 0.1 1</ambient><diffuse>1.0 0.22 0.12 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><sphere><radius>0.058</radius></sphere></geometry>
+        </collision>
+        <inertial><mass>0.14</mass></inertial>
+      </link>
+    </model>
+
+    <!-- ============ ROW 2: AUBERGINE/EGGPLANT (y = -4) ============ -->
+    <!-- Aubergine plant 1 -->
+    <model name="aubergine_plant_1">
+      <static>true</static>
+      <pose>-12 -4 0 0 0 0</pose>
+      <link name="stem">
+        <visual name="stem_visual">
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry><cylinder><radius>0.03</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.2 0.35 0.15 1</ambient><diffuse>0.3 0.45 0.2 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><sphere><radius>0.3</radius></sphere></geometry>
+          <material><ambient>0.15 0.45 0.15 1</ambient><diffuse>0.25 0.55 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe aubergine 1 (PURPLE - ready to harvest) -->
+    <model name="aubergine_ripe_1">
+      <static>false</static>
+      <pose>-12.2 -4 0.25 0.3 0 0</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.04</radius><length>0.18</length></cylinder></geometry>
+          <material><ambient>0.3 0.1 0.4 1</ambient><diffuse>0.4 0.15 0.5 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><cylinder><radius>0.04</radius><length>0.18</length></cylinder></geometry>
+        </collision>
+        <inertial><mass>0.25</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Aubergine plant 2 -->
+    <model name="aubergine_plant_2">
+      <static>true</static>
+      <pose>-9 -4 0 0 0 0</pose>
+      <link name="stem">
+        <visual name="stem_visual">
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry><cylinder><radius>0.03</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.2 0.35 0.15 1</ambient><diffuse>0.3 0.45 0.2 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><sphere><radius>0.28</radius></sphere></geometry>
+          <material><ambient>0.15 0.45 0.15 1</ambient><diffuse>0.25 0.55 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe aubergine 2 -->
+    <model name="aubergine_ripe_2">
+      <static>false</static>
+      <pose>-9.15 -4.1 0.22 0.4 0 0.2</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.045</radius><length>0.2</length></cylinder></geometry>
+          <material><ambient>0.35 0.12 0.45 1</ambient><diffuse>0.45 0.18 0.55 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><cylinder><radius>0.045</radius><length>0.2</length></cylinder></geometry>
+        </collision>
+        <inertial><mass>0.3</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Aubergine plant 3 -->
+    <model name="aubergine_plant_3">
+      <static>true</static>
+      <pose>-6 -4 0 0 0 0</pose>
+      <link name="stem">
+        <visual name="stem_visual">
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry><cylinder><radius>0.03</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.2 0.35 0.15 1</ambient><diffuse>0.3 0.45 0.2 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><sphere><radius>0.32</radius></sphere></geometry>
+          <material><ambient>0.15 0.45 0.15 1</ambient><diffuse>0.25 0.55 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Unripe aubergine (light purple/green) -->
+    <model name="aubergine_unripe_1">
+      <static>false</static>
+      <pose>-6.1 -4.15 0.2 0.35 0 0.1</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry>
+          <material><ambient>0.4 0.35 0.45 1</ambient><diffuse>0.5 0.45 0.55 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><cylinder><radius>0.035</radius><length>0.12</length></cylinder></geometry>
+        </collision>
+        <inertial><mass>0.15</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Aubergine plant 4 -->
+    <model name="aubergine_plant_4">
+      <static>true</static>
+      <pose>-3 -4 0 0 0 0</pose>
+      <link name="stem">
+        <visual name="stem_visual">
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry><cylinder><radius>0.03</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.2 0.35 0.15 1</ambient><diffuse>0.3 0.45 0.2 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><sphere><radius>0.3</radius></sphere></geometry>
+          <material><ambient>0.15 0.45 0.15 1</ambient><diffuse>0.25 0.55 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe aubergine 3 -->
+    <model name="aubergine_ripe_3">
+      <static>false</static>
+      <pose>-3.12 -4.08 0.24 0.38 0 -0.1</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.042</radius><length>0.19</length></cylinder></geometry>
+          <material><ambient>0.32 0.1 0.42 1</ambient><diffuse>0.42 0.16 0.52 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><cylinder><radius>0.042</radius><length>0.19</length></cylinder></geometry>
+        </collision>
+        <inertial><mass>0.28</mass></inertial>
+      </link>
+    </model>
+
+    <!-- ============ ROW 3: TOMATOES (y = 0) ============ -->
+    <!-- Tomato plant 6 -->
+    <model name="tomato_plant_6">
+      <static>true</static>
+      <pose>-12 0 0 0 0 0</pose>
+      <link name="stake">
+        <visual name="stake_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.5 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><sphere><radius>0.27</radius></sphere></geometry>
+          <material><ambient>0.1 0.5 0.1 1</ambient><diffuse>0.2 0.6 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe tomato 5 -->
+    <model name="tomato_ripe_5">
+      <static>false</static>
+      <pose>-12.12 0.1 0.42 0 0 0</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><sphere><radius>0.062</radius></sphere></geometry>
+          <material><ambient>0.88 0.12 0.1 1</ambient><diffuse>1.0 0.22 0.12 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><sphere><radius>0.062</radius></sphere></geometry>
+        </collision>
+        <inertial><mass>0.16</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Tomato plant 7 -->
+    <model name="tomato_plant_7">
+      <static>true</static>
+      <pose>-9 0 0 0 0 0</pose>
+      <link name="stake">
+        <visual name="stake_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.5 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.58 0 0 0</pose>
+          <geometry><sphere><radius>0.24</radius></sphere></geometry>
+          <material><ambient>0.1 0.5 0.1 1</ambient><diffuse>0.2 0.6 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe tomato 6 -->
+    <model name="tomato_ripe_6">
+      <static>false</static>
+      <pose>-9.08 -0.12 0.4 0 0 0</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><sphere><radius>0.058</radius></sphere></geometry>
+          <material><ambient>0.92 0.1 0.08 1</ambient><diffuse>1.0 0.18 0.1 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><sphere><radius>0.058</radius></sphere></geometry>
+        </collision>
+        <inertial><mass>0.14</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Tomato plant 8 -->
+    <model name="tomato_plant_8">
+      <static>true</static>
+      <pose>-6 0 0 0 0 0</pose>
+      <link name="stake">
+        <visual name="stake_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.02</radius><length>1.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.5 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.6 0 0 0</pose>
+          <geometry><sphere><radius>0.26</radius></sphere></geometry>
+          <material><ambient>0.1 0.5 0.1 1</ambient><diffuse>0.2 0.6 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe tomato 7 -->
+    <model name="tomato_ripe_7">
+      <static>false</static>
+      <pose>-6.1 0.08 0.44 0 0 0</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><sphere><radius>0.06</radius></sphere></geometry>
+          <material><ambient>0.85 0.1 0.1 1</ambient><diffuse>1.0 0.2 0.12 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><sphere><radius>0.06</radius></sphere></geometry>
+        </collision>
+        <inertial><mass>0.15</mass></inertial>
+      </link>
+    </model>
+
+    <!-- ============ ROW 4: AUBERGINES (y = 4) ============ -->
+    <!-- Aubergine plant 5 -->
+    <model name="aubergine_plant_5">
+      <static>true</static>
+      <pose>-12 4 0 0 0 0</pose>
+      <link name="stem">
+        <visual name="stem_visual">
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry><cylinder><radius>0.03</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.2 0.35 0.15 1</ambient><diffuse>0.3 0.45 0.2 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><sphere><radius>0.3</radius></sphere></geometry>
+          <material><ambient>0.15 0.45 0.15 1</ambient><diffuse>0.25 0.55 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe aubergine 4 -->
+    <model name="aubergine_ripe_4">
+      <static>false</static>
+      <pose>-12.18 4.1 0.23 0.35 0 0.15</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.044</radius><length>0.19</length></cylinder></geometry>
+          <material><ambient>0.33 0.1 0.43 1</ambient><diffuse>0.43 0.16 0.53 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><cylinder><radius>0.044</radius><length>0.19</length></cylinder></geometry>
+        </collision>
+        <inertial><mass>0.27</mass></inertial>
+      </link>
+    </model>
+
+    <!-- Aubergine plant 6 -->
+    <model name="aubergine_plant_6">
+      <static>true</static>
+      <pose>-9 4 0 0 0 0</pose>
+      <link name="stem">
+        <visual name="stem_visual">
+          <pose>0 0 0.3 0 0 0</pose>
+          <geometry><cylinder><radius>0.03</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.2 0.35 0.15 1</ambient><diffuse>0.3 0.45 0.2 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="leaves">
+        <visual name="leaves_visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry><sphere><radius>0.28</radius></sphere></geometry>
+          <material><ambient>0.15 0.45 0.15 1</ambient><diffuse>0.25 0.55 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Ripe aubergine 5 -->
+    <model name="aubergine_ripe_5">
+      <static>false</static>
+      <pose>-9.1 3.9 0.25 0.4 0 -0.1</pose>
+      <link name="fruit">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.04</radius><length>0.17</length></cylinder></geometry>
+          <material><ambient>0.3 0.1 0.4 1</ambient><diffuse>0.4 0.15 0.5 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <geometry><cylinder><radius>0.04</radius><length>0.17</length></cylinder></geometry>
+        </collision>
+        <inertial><mass>0.24</mass></inertial>
+      </link>
+    </model>
+
+    <!-- ============ WAREHOUSE BUILDING ============ -->
+    <model name="warehouse">
+      <static>true</static>
+      <pose>15 0 0 0 0 0</pose>
+      <link name="building">
+        <visual name="walls">
+          <pose>0 0 1.5 0 0 0</pose>
+          <geometry><box><size>8 6 3</size></box></geometry>
+          <material><ambient>0.6 0.4 0.25 1</ambient><diffuse>0.7 0.5 0.3 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <pose>0 0 1.5 0 0 0</pose>
+          <geometry><box><size>8 6 3</size></box></geometry>
+        </collision>
+      </link>
+      <link name="roof">
+        <visual name="roof_visual">
+          <pose>0 0 3.3 0 0 0</pose>
+          <geometry><box><size>8.5 6.5 0.3</size></box></geometry>
+          <material><ambient>0.5 0.25 0.15 1</ambient><diffuse>0.6 0.35 0.2 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="door">
+        <visual name="door_visual">
+          <pose>-4 0 1 0 0 0</pose>
+          <geometry><box><size>0.1 2 2</size></box></geometry>
+          <material><ambient>0.3 0.2 0.1 1</ambient><diffuse>0.4 0.25 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============ COLLECTION BINS ============ -->
+    <!-- Ripe collection bin (green) -->
+    <model name="bin_ripe">
+      <static>true</static>
+      <pose>10 -3 0 0 0 0</pose>
+      <link name="bin">
+        <visual name="visual">
+          <pose>0 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.8 0.6 0.5</size></box></geometry>
+          <material><ambient>0.1 0.6 0.1 1</ambient><diffuse>0.2 0.7 0.2 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <pose>0 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.8 0.6 0.5</size></box></geometry>
         </collision>
       </link>
     </model>
 
-    <model name="rock_2">
+    <!-- Unripe collection bin (yellow) -->
+    <model name="bin_unripe">
       <static>true</static>
-      <pose>2 -3 0.15 0 0 0</pose>
-      <link name="link">
+      <pose>10 3 0 0 0 0</pose>
+      <link name="bin">
         <visual name="visual">
-          <geometry>
-            <sphere>
-              <radius>0.25</radius>
-            </sphere>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Grey</name>
-            </script>
-          </material>
+          <pose>0 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.8 0.6 0.5</size></box></geometry>
+          <material><ambient>0.7 0.6 0.1 1</ambient><diffuse>0.8 0.7 0.2 1</diffuse></material>
         </visual>
         <collision name="collision">
-          <geometry>
-            <sphere>
-              <radius>0.25</radius>
-            </sphere>
-          </geometry>
+          <pose>0 0 0.25 0 0 0</pose>
+          <geometry><box><size>0.8 0.6 0.5</size></box></geometry>
         </collision>
       </link>
     </model>
 
-    <!-- Farm building -->
-    <model name="farm_building">
+    <!-- ============ FENCE AROUND FIELD ============ -->
+    <!-- North fence -->
+    <model name="fence_north">
       <static>true</static>
-      <pose>15 0 1 0 0 0</pose>
+      <pose>-5 10 0 0 0 0</pose>
       <link name="link">
         <visual name="visual">
-          <geometry>
-            <box>
-              <size>8 6 2</size>
-            </box>
-          </geometry>
-          <material>
-            <script>
-              <name>Gazebo/Wood</name>
-            </script>
-          </material>
+          <pose>0 0 0.4 0 0 0</pose>
+          <geometry><box><size>25 0.1 0.8</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.6 0.4 0.25 1</diffuse></material>
         </visual>
         <collision name="collision">
-          <geometry>
-            <box>
-              <size>8 6 2</size>
-            </box>
-          </geometry>
+          <pose>0 0 0.4 0 0 0</pose>
+          <geometry><box><size>25 0.1 0.8</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- South fence -->
+    <model name="fence_south">
+      <static>true</static>
+      <pose>-5 -10 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <pose>0 0 0.4 0 0 0</pose>
+          <geometry><box><size>25 0.1 0.8</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.6 0.4 0.25 1</diffuse></material>
+        </visual>
+        <collision name="collision">
+          <pose>0 0 0.4 0 0 0</pose>
+          <geometry><box><size>25 0.1 0.8</size></box></geometry>
         </collision>
       </link>
     </model>

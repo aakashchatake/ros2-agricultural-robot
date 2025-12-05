@@ -7,6 +7,14 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+
+# Install Python scripts
+install(
+  PROGRAMS
+  agricultural_robot_simulation/harvesting_controller.py
+  DESTINATION lib/${PROJECT_NAME}
+)
 
 # Install directories
 install(

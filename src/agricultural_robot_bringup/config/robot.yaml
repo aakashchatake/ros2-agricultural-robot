@@ -1,0 +1,5 @@
+# Agricultural Robot Bringup Configuration
+robot:
+  name: agricultural_robot
+  base_frame: base_link
+  odom_frame: odom

@@ -1,0 +1,12 @@
+# Control parameters for agricultural robot
+motion_controller:
+  ros__parameters:
+    max_linear_velocity: 1.0
+    max_angular_velocity: 1.5
+    acceleration: 0.5
+
+odometry_publisher:
+  ros__parameters:
+    wheel_base: 0.5
+    wheel_radius: 0.1
+    publish_rate: 50.0
